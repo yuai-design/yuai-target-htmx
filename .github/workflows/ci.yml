@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    steps:
+      - name: Checkout yuai-target-htmx
+        uses: actions/checkout@v4
+        with:
+          path: yuai-target-htmx
+
+      - name: Checkout yuai
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai
+          path: yuai
+
+      - name: Checkout yuai-bridge
+        uses: actions/checkout@v4
+        with:
+          repository: yuai-design/yuai-bridge
+          path: yuai-bridge
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run tests
+        run: cargo test --manifest-path yuai-target-htmx/Cargo.toml
