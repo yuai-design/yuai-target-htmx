@@ -1,0 +1,13 @@
+[package]
+name = "yuai-target-htmx"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "htmx target adapter for Yuai: render stateless htmx fragments backed by HMAC-signed .ysnap snapshots"
+
+[dependencies]
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+yuai = { path = "../yuai" }
+yuai-bridge = { path = "../yuai-bridge" }
