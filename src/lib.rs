@@ -202,6 +202,7 @@ mod tests {
     #[test]
     fn htmx_fragment_and_stateless_event_roundtrip() {
         let src = r##"
+use generic.*
 source Greeter {
   query greeting(name: String) : String
   command rename(next: String) : Result(String, String) invalidates [greeting]
